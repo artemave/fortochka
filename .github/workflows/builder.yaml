@@ -81,6 +81,11 @@ jobs:
           DESCRIPTION: ${{ steps.info.outputs.description }}
           URL: ${{ steps.info.outputs.url }}
         run: |
+          IMAGE=$(jq -r . <<< "$IMAGE")
+          VERSION=$(jq -r . <<< "$VERSION")
+          NAME=$(jq -r . <<< "$NAME")
+          DESCRIPTION=$(jq -r . <<< "$DESCRIPTION")
+          URL=$(jq -r . <<< "$URL")
           {
             echo "image_name=${IMAGE##*/}"
             echo "registry_prefix=${IMAGE%/*}"
