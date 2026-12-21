@@ -1,0 +1,3 @@
+#!/bin/sh
+cd /opt/fortochka || exit 1
+exec python3 -m fortochka

@@ -1,0 +1,33 @@
+configuration:
+  endpoint_host:
+    name: Endpoint host
+    description: Public DNS name (or public IPv4) clients connect to, e.g. your DuckDNS hostname.
+  endpoint_port:
+    name: Endpoint port
+    description: Public UDP port clients connect to, forwarded by your router or relay server. Written into client configurations.
+  relay_port:
+    name: Relay link port
+    description: >-
+      Behind carrier-grade NAT, the UDP port of the relay server at endpoint_host that this add-on connects out to.
+      Leave empty when your router forwards endpoint_port to this add-on.
+  vpn_subnet:
+    name: VPN subnet
+    description: Private IPv4 subnet for tunnel addresses. The server takes the first address.
+  dns:
+    name: DNS servers
+    description: Public IPv4 DNS servers pushed to clients.
+  bandwidth:
+    name: Aggregate bandwidth
+    description: Limits shared by all clients, in Mbps, seen from the client (download = to the client).
+    fields:
+      download_limit_mbps:
+        name: Download limit (Mbps)
+      upload_limit_mbps:
+        name: Upload limit (Mbps)
+  clients:
+    name: Clients
+    description: >-
+      One entry per person. Optional per-client limits (Mbps) stay within the aggregate limits.
+      Increase key_generation to issue new keys to that client.
+network:
+  51820/udp: AmneziaWG (UDP)

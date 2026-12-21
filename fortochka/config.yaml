@@ -1,0 +1,46 @@
+name: Fortochka
+version: "0.1.0"
+slug: fortochka
+description: AmneziaWG VPN exit node with an internet-only, rate-limited firewall
+url: https://github.com/artemave/fortochka
+image: ghcr.io/artemave/fortochka
+arch:
+  - aarch64
+  - amd64
+stage: experimental
+init: false
+startup: services
+privileged:
+  - NET_ADMIN
+devices:
+  - /dev/net/tun
+map:
+  - type: app_config
+    read_only: false
+ports:
+  51820/udp: 51820
+options:
+  endpoint_port: 51820
+  vpn_subnet: 10.13.13.0/24
+  dns:
+    - 1.1.1.1
+    - 1.0.0.1
+  bandwidth:
+    download_limit_mbps: 15
+    upload_limit_mbps: 5
+  clients: []
+schema:
+  endpoint_host: str
+  endpoint_port: port
+  relay_port: port?
+  vpn_subnet: str
+  dns:
+    - str
+  bandwidth:
+    download_limit_mbps: int(1,10000)
+    upload_limit_mbps: int(1,10000)
+  clients:
+    - name: match(^[a-z0-9][a-z0-9_-]{0,31}$)
+      download_limit_mbps: int(1,10000)?
+      upload_limit_mbps: int(1,10000)?
+      key_generation: int(0,)?
